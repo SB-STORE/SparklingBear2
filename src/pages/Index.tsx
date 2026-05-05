@@ -83,8 +83,9 @@ const Index = () => {
       />
       <CategoryProductCarousel
         title="RIDING GEAR"
-        subtitle="Jackets, gloves, pants from Rynox, Cramster, Moto Torque"
+        subtitle="Jackets, gloves, pants from Rynox, Cramster, Moto Torque, Viaterra, Raida"
         categorySlug="riding-gears-luggage"
+        moreLink="/gloves"
       />
       <CategoryProductCarousel
         title="AUX LIGHTS"

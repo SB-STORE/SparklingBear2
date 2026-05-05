@@ -16,6 +16,7 @@ const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'));
 const BrandsPage = lazy(() => import('./pages/BrandsPage'));
 const EssentialsPage = lazy(() => import('./pages/EssentialsPage'));
 const TourKitPage = lazy(() => import('./pages/TourKitPage'));
+const GlovesPage = lazy(() => import('./pages/GlovesPage'));
 const BikeRoute = lazy(() => import('./pages/BikeRoute'));
 const PolicyPage = lazy(() => import('./pages/PolicyPage'));
 const FeedbackPage = lazy(() => import('./pages/FeedbackPage'));
@@ -74,6 +75,7 @@ const App = () => (
                 <Route path="/brands" element={<BrandsPage />} />
                 <Route path="/essentials" element={<EssentialsPage />} />
                 <Route path="/tour-kit" element={<TourKitPage />} />
+                <Route path="/gloves" element={<GlovesPage />} />
                 <Route path="/bikes/:slug" element={<BikeRoute />} />
                 <Route path="/shipping-policy" element={<PolicyPage />} />
                 <Route path="/return-refund" element={<PolicyPage />} />
