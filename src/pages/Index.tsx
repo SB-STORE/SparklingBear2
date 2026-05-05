@@ -9,6 +9,7 @@ import { CategoryProductCarousel } from '@/components/storefront/CategoryProduct
 import { PremiumSpotlight } from '@/components/storefront/PremiumSpotlight';
 import { BrandSpotlight } from '@/components/storefront/BrandSpotlight';
 import { BundlesSection } from '@/components/storefront/BundlesSection';
+import { EssentialsCarousel } from '@/components/storefront/EssentialsCarousel';
 import { ServiceSpotlight } from '@/components/storefront/ServiceSpotlight';
 import { BuyersGuides } from '@/components/storefront/BuyersGuides';
 import { FeaturedCollection } from '@/components/storefront/FeaturedCollection';
@@ -96,8 +97,9 @@ const Index = () => {
         categorySlug="bike-protection-fitments"
       />
 
-      {/* ── Bundles & service ── */}
+      {/* ── Bundles, essentials, service ── */}
       <BundlesSection />
+      <EssentialsCarousel />
       <ServiceSpotlight />
 
       {/* ── Brand stories ── */}
