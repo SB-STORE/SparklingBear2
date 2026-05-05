@@ -1,7 +1,13 @@
 import { useRef } from 'react';
-import { ChevronLeft, ChevronRight, MessageCircle, Wrench } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, Wrench } from 'lucide-react';
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 import { ESSENTIALS, type Essential } from '@/data/bike-essentials';
+
+// Number of items shown on the homepage teaser. The full catalogue lives on
+// /essentials. Picked at 5 — enough to show 2-3 categories, not so many that
+// scrolling fatigue sets in before reaching ServiceSpotlight below.
+const TEASER_LIMIT = 5;
 
 // Out-of-the-box "ride essentials" — chain care, locks, tank pads, mounts.
 // Built as a horizontal scroller (not a grid) deliberately — every other
@@ -51,12 +57,20 @@ export function EssentialsCarousel() {
                 Ride Essentials
               </span>
             </div>
-            <h2 className="text-xl md:text-2xl lg:text-3xl font-bold uppercase tracking-wider text-foreground">
-              Out of the box
-            </h2>
+            <Link to="/essentials" className="inline-block group/title">
+              <h2 className="text-xl md:text-2xl lg:text-3xl font-bold uppercase tracking-wider text-foreground group-hover/title:text-amber-300 transition-colors">
+                Out of the Box
+              </h2>
+            </Link>
             <p className="text-xs md:text-sm text-muted-foreground mt-2 max-w-lg">
-              Chain care, mounts, locks, tank pads — small things that sit on every garage shelf.
+              Chain care, brakes, plugs, mounts, gel seats, helmet care — the impulse-shelf at every motorcycle store.
             </p>
+            <Link
+              to="/essentials"
+              className="mt-3 inline-flex items-center gap-1.5 text-xs md:text-sm font-bold text-amber-400 hover:text-amber-300 transition-colors"
+            >
+              View all {ESSENTIALS.length} essentials <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
 
           {/* Scroll arrows — desktop only */}
@@ -85,7 +99,7 @@ export function EssentialsCarousel() {
           className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory -mx-4 px-4"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
-          {ESSENTIALS.map((e, i) => {
+          {ESSENTIALS.slice(0, TEASER_LIMIT).map((e, i) => {
             const hasDiscount = e.mrp && e.mrp > e.price;
             const discount = hasDiscount ? Math.round(((e.mrp! - e.price) / e.mrp!) * 100) : 0;
             return (
@@ -144,6 +158,26 @@ export function EssentialsCarousel() {
               </a>
             );
           })}
+
+          {/* Trailing 'View all' tile — same width as the cards so the rhythm
+              continues, but full-bleed amber so it reads as a CTA, not a product. */}
+          <Link
+            to="/essentials"
+            className={`group relative flex-shrink-0 w-[230px] md:w-[260px] snap-start rounded-2xl border border-amber-400/30 bg-gradient-to-br from-amber-500/15 via-amber-600/10 to-rose-700/15 hover:border-amber-400/60 hover:-translate-y-0.5 transition-all duration-500 overflow-hidden flex flex-col items-center justify-center text-center p-6 ${
+              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}
+            style={{ transitionDelay: isVisible ? `${TEASER_LIMIT * 60 + 100}ms` : '0ms' }}
+          >
+            <div className="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center mb-3">
+              <ArrowRight className="h-5 w-5 text-amber-300" />
+            </div>
+            <span className="text-base md:text-lg font-bold uppercase tracking-wider text-foreground mb-1">
+              View all {ESSENTIALS.length}
+            </span>
+            <span className="text-xs text-muted-foreground">
+              Brakes, plugs, exhaust, gel seats, helmet care + more
+            </span>
+          </Link>
         </div>
       </div>
     </section>

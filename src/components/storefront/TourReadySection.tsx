@@ -1,7 +1,12 @@
 import { useRef } from 'react';
-import { ChevronLeft, ChevronRight, MessageCircle, Compass } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, Compass } from 'lucide-react';
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 import { TOUR_KIT, type TourItem } from '@/data/tour-kit';
+
+// Mirrors TEASER_LIMIT in EssentialsCarousel — homepage is a teaser, full
+// catalogue lives on /tour-kit.
+const TEASER_LIMIT = 5;
 
 // Tour Ready — companion section to EssentialsCarousel. Same horizontal-
 // scroller pattern, but COOL indigo accent instead of the warm copper used
@@ -54,12 +59,20 @@ export function TourReadySection() {
                 Long Ride Kit
               </span>
             </div>
-            <h2 className="text-xl md:text-2xl lg:text-3xl font-bold uppercase tracking-wider text-foreground">
-              Tour Ready
-            </h2>
+            <Link to="/tour-kit" className="inline-block group/title">
+              <h2 className="text-xl md:text-2xl lg:text-3xl font-bold uppercase tracking-wider text-foreground group-hover/title:text-indigo-300 transition-colors">
+                Tour Ready
+              </h2>
+            </Link>
             <p className="text-xs md:text-sm text-muted-foreground mt-2 max-w-lg">
               Base layers, rain liners, tank bags, saddlebags — what you pack when home is two days behind.
             </p>
+            <Link
+              to="/tour-kit"
+              className="mt-3 inline-flex items-center gap-1.5 text-xs md:text-sm font-bold text-indigo-400 hover:text-indigo-300 transition-colors"
+            >
+              View all {TOUR_KIT.length} touring picks <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
 
           <div className="hidden md:flex items-center gap-2">
@@ -85,7 +98,7 @@ export function TourReadySection() {
           className="flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory -mx-4 px-4"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
-          {TOUR_KIT.map((t, i) => {
+          {TOUR_KIT.slice(0, TEASER_LIMIT).map((t, i) => {
             const hasDiscount = t.mrp && t.mrp > t.price;
             const discount = hasDiscount ? Math.round(((t.mrp! - t.price) / t.mrp!) * 100) : 0;
             return (
@@ -142,6 +155,26 @@ export function TourReadySection() {
               </a>
             );
           })}
+
+          {/* Trailing 'View all' tile — same width as the cards. Indigo gradient
+              echoing the section accent so it reads as the section's CTA. */}
+          <Link
+            to="/tour-kit"
+            className={`group relative flex-shrink-0 w-[230px] md:w-[260px] snap-start rounded-2xl border border-indigo-400/30 bg-gradient-to-br from-indigo-500/15 via-indigo-600/10 to-sky-700/15 hover:border-indigo-400/60 hover:-translate-y-0.5 transition-all duration-500 overflow-hidden flex flex-col items-center justify-center text-center p-6 ${
+              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}
+            style={{ transitionDelay: isVisible ? `${TEASER_LIMIT * 60 + 100}ms` : '0ms' }}
+          >
+            <div className="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center mb-3">
+              <ArrowRight className="h-5 w-5 text-indigo-300" />
+            </div>
+            <span className="text-base md:text-lg font-bold uppercase tracking-wider text-foreground mb-1">
+              View all {TOUR_KIT.length}
+            </span>
+            <span className="text-xs text-muted-foreground">
+              Base layers, gloves, tank + saddle bags + more
+            </span>
+          </Link>
         </div>
       </div>
     </section>
