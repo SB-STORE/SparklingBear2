@@ -17,10 +17,11 @@ function inquiryUrl(t: TourItem): string {
 const CATEGORY_ORDER: Array<{ slug: string; label: string }> = [
   { slug: 'base-layer',  label: 'Base Layers' },
   { slug: 'rain-liner',  label: 'Rain Liners' },
-  { slug: 'gloves',      label: 'Touring Gloves' },
   { slug: 'tank-bag',    label: 'Tank Bags' },
   { slug: 'saddle-bag',  label: 'Saddle Bags' },
   { slug: 'tail-bag',    label: 'Tail Bags' },
+  // Gloves intentionally not in this list — apparel lives in the RIDING GEAR
+  // carousel on the homepage, alongside jackets and pants.
 ];
 
 function TourCard({ t }: { t: TourItem }) {

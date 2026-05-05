@@ -39,16 +39,10 @@ export const TOUR_KIT: TourItem[] = [
     image: '/products/riding-gear/raida-revlox-rain-jacket.jpg',
     blurb: 'Packs into your tank bag. Lightweight, fully sealed seams.',
   },
-  {
-    slug: 'cramster-k2k-gloves',
-    name: 'Cramster K2K Touring Gloves',
-    brand: 'Cramster',
-    category: 'gloves',
-    price: 2499,
-    mrp: 2999,
-    image: '/products/cramster-k2k-gloves.jpg',
-    blurb: 'Knuckle armour, all-weather. Cramster\'s long-distance staple.',
-  },
+  // Gloves intentionally NOT included here — apparel (jackets, gloves, pants)
+  // belongs with the existing RIDING GEAR carousel on the homepage, which
+  // pulls from the DB and groups all riding apparel together. Tour Ready is
+  // scoped to touring-specific kit only: weather layers + luggage.
   {
     slug: 'rahgear-trailblazer-tank-bag',
     name: 'Rahgear TrailBlazer Hydration Tank Bag',

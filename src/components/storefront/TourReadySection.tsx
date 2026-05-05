@@ -65,7 +65,7 @@ export function TourReadySection() {
               </h2>
             </Link>
             <p className="text-xs md:text-sm text-muted-foreground mt-2 max-w-lg">
-              Base layers, rain liners, tank bags, saddlebags — what you pack when home is two days behind.
+              Base layers, rain liners, tank bags, saddle bags — what you pack when home is two days behind.
             </p>
             <Link
               to="/tour-kit"
@@ -172,7 +172,7 @@ export function TourReadySection() {
               View all {TOUR_KIT.length}
             </span>
             <span className="text-xs text-muted-foreground">
-              Base layers, gloves, tank + saddle bags + more
+              Base layers, rain liners, tank + saddle bags + more
             </span>
           </Link>
         </div>
