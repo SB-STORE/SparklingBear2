@@ -10,6 +10,7 @@ import { PremiumSpotlight } from '@/components/storefront/PremiumSpotlight';
 import { BrandSpotlight } from '@/components/storefront/BrandSpotlight';
 import { BundlesSection } from '@/components/storefront/BundlesSection';
 import { EssentialsCarousel } from '@/components/storefront/EssentialsCarousel';
+import { TourReadySection } from '@/components/storefront/TourReadySection';
 import { ServiceSpotlight } from '@/components/storefront/ServiceSpotlight';
 import { BuyersGuides } from '@/components/storefront/BuyersGuides';
 import { FeaturedCollection } from '@/components/storefront/FeaturedCollection';
@@ -111,6 +112,9 @@ const Index = () => {
 
       {/* ── New arrivals ── */}
       <FeaturedCollection title="NEW ARRIVALS" featured moreLink="/products" />
+
+      {/* ── Tour-ready apparel + luggage (cool-tone chapter break #2) ── */}
+      <TourReadySection />
 
       {/* ── Help & guides ── */}
       <BuyersGuides />
