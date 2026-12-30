@@ -2,6 +2,9 @@ import { MapPin, Clock, Phone, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 
+const INQUIRY_PHONE = '+919108247377';
+const INQUIRY_PHONE_DISPLAY = '+91 91082 47377';
+
 export function StoreLocation() {
   const { ref, isVisible } = useScrollAnimation();
 
@@ -52,7 +55,7 @@ export function StoreLocation() {
                 <Phone className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold text-foreground">Phone</p>
-                  <p className="text-sm text-muted-foreground">+91 98765 43210</p>
+                  <p className="text-sm text-muted-foreground">{INQUIRY_PHONE_DISPLAY}</p>
                 </div>
               </div>
             </div>
@@ -76,7 +79,7 @@ export function StoreLocation() {
                 className="border-green-600 text-green-500 hover:bg-green-600/10"
               >
                 <a
-                  href="https://wa.me/91XXXXXXXXXX"
+                  href={`https://wa.me/${INQUIRY_PHONE.replace('+', '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

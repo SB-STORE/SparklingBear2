@@ -134,11 +134,11 @@ const Footer = () => {
                 <span>RR Nagar, Bangalore, Karnataka 560098</span>
               </div>
               <a
-                href="tel:+919876543210"
+                href={`tel:${INQUIRY_PHONE}`}
                 className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
               >
                 <Phone className="h-4 w-4 flex-shrink-0" />
-                <span>+91 98765 43210</span>
+                <span>{INQUIRY_PHONE_DISPLAY}</span>
               </a>
               <a
                 href="mailto:info@sparklingbear.in"
